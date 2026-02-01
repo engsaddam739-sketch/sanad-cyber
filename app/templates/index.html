@@ -1,0 +1,116 @@
+{% extends "base.html" %}
+
+{% block title %}الرئيسية{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<section class="hero-section text-center">
+    <div class="container">
+        <h1 class="display-3 fw-bold mb-4">سند الرقمي - Sanad Cyber</h1>
+        <p class="lead mb-5 text-secondary">المنظومة المتكاملة لحمايتك من التهديدات السيبرانية والابتزاز الإلكتروني.</p>
+        <div class="d-flex justify-content-center gap-3">
+            <a href="#tools" class="btn btn-primary btn-lg px-5 rounded-pill shadow">ابدأ الفحص</a>
+            <a href="#academy" class="btn btn-outline-light btn-lg px-5 rounded-pill">أكاديمية سند</a>
+        </div>
+    </div>
+</section>
+
+<!-- Features / Tools Section -->
+<section id="tools" class="py-5 bg-dark">
+    <div class="container">
+        <h2 class="text-center mb-5 fw-bold text-info">أدوات الفحص والتحليل</h2>
+        <div class="row g-4">
+            <!-- URL Scanner -->
+            <div class="col-md-3">
+                <div class="card h-100 p-3 shadow-sm">
+                    <div class="card-body text-center">
+                        <div class="fs-1 text-info mb-3"><i class="bi bi-search"></i></div>
+                        <h5 class="card-title">فحص الروابط</h5>
+                        <input type="text" id="urlInput" class="form-control mb-2 x-small" placeholder="أدخل الرابط...">
+                        <button class="btn btn-info btn-sm w-100" onclick="scanUrl()">بدء الفحص</button>
+                        <div id="urlResult" class="d-none alert mt-2 x-small"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- AI Media Detector -->
+            <div class="col-md-3">
+                <div class="card h-100 p-3 shadow-sm">
+                    <div class="card-body text-center">
+                        <div class="fs-1 text-info mb-3"><i class="bi bi-camera-reels"></i></div>
+                        <h5 class="card-title">كاشف التزييف</h5>
+                        <input type="file" id="mediaInput" class="form-control mb-2 x-small" accept="image/*,video/*">
+                        <button class="btn btn-info btn-sm w-100" onclick="detectAiMedia()">تحليل الوسائط</button>
+                        <div id="mediaResult" class="d-none alert mt-2 x-small"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Password Analyzer -->
+            <div class="col-md-3">
+                <div class="card h-100 p-3 shadow-sm">
+                    <div class="card-body text-center">
+                        <div class="fs-1 text-success mb-3"><i class="bi bi-key-fill"></i></div>
+                        <h5 class="card-title">قوة المرور</h5>
+                        <input type="password" id="passwordInput" class="form-control mb-2 x-small"
+                            placeholder="كلمة المرور...">
+                        <button class="btn btn-success btn-sm w-100" onclick="analyzePassword()">حلل القوة</button>
+                        <div id="passwordResult" class="d-none alert mt-2 x-small"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Breach Checker -->
+            <div class="col-md-3">
+                <div class="card h-100 p-3 shadow-sm">
+                    <div class="card-body text-center">
+                        <div class="fs-1 text-danger mb-3"><i class="bi bi-envelope-exclamation"></i></div>
+                        <h5 class="card-title">رصد التسريبات</h5>
+                        <input type="email" id="emailInput" class="form-control mb-2 x-small"
+                            placeholder="البريد الإلكتروني...">
+                        <button class="btn btn-danger btn-sm w-100" onclick="checkBreach()">افحص</button>
+                        <div id="breachResult" class="d-none alert mt-2 x-small"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Reporting Section -->
+<section id="report" class="py-5">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-lg-8">
+                <div class="card p-4 shadow-lg border-primary">
+                    <div class="card-body">
+                        <h2 class="text-center mb-4 fw-bold"><i class="bi bi-megaphone"></i> الإبلاغ السريع</h2>
+                        <form onsubmit="submitReport(event)">
+                            <div class="mb-3">
+                                <label class="form-label fw-bold small">نوع الانتهاك</label>
+                                <select class="form-select" id="crimeType">
+                                    <option>ابتزاز إلكتروني</option>
+                                    <option>انتحال شخصية</option>
+                                    <option>احتيال مالي</option>
+                                </select>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label fw-bold small">الوصف والتفاصيل</label>
+                                <textarea class="form-control" id="crimeDesc" rows="4"
+                                    placeholder="اشرح المشكلة بوضوح..."></textarea>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label fw-bold small">إرفاق دليل (اختياري)</label>
+                                <input type="file" class="form-control" id="evidenceFile">
+                            </div>
+                            <button type="submit" class="btn btn-primary w-100 btn-lg rounded-pill fw-bold">إرسال البلاغ
+                                الآن</button>
+                        </form>
+                        <div id="reportResult" class="d-none alert alert-success mt-3 text-center"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

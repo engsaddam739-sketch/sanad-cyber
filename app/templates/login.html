@@ -1,0 +1,167 @@
+{% extends "base.html" %}
+
+{% block title %}تسجيل الدخول الأمني{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-md-5">
+            <div class="card shadow-lg border-0 rounded-4 overflow-hidden">
+                <div class="card-header bg-dark text-white text-center py-4">
+                    <i class="bi bi-shield-lock display-4 mb-2 d-block"></i>
+                    <h4 class="fw-bold mb-0">بوابة الدخول الجنائية</h4>
+                    <small class="text-secondary">خاص بالمسؤولين وجهات التحقيق</small>
+                </div>
+                <div class="card-body p-4 p-md-5">
+                    {% if error %}
+                    <div class="alert alert-danger border-0 shadow-sm small d-flex align-items-center mb-4">
+                        <i class="bi bi-exclamation-triangle-fill me-2"></i>
+                        <div>{{ error }}</div>
+                    </div>
+                    {% endif %}
+
+                    <form method="POST">
+                        <div class="mb-4">
+                            <label class="form-label fw-bold text-muted small">اسم المستخدم</label>
+                            <div class="input-group">
+                                <span class="input-group-text bg-light border-0"><i class="bi bi-person"></i></span>
+                                <input type="text" name="username"
+                                    class="form-control bg-light border-0 py-3 shadow-none" placeholder="Username"
+                                    required>
+                            </div>
+                        </div>
+                        <div class="mb-4">
+                            <label class="form-label fw-bold text-muted small">كلمة المرور</label>
+                            <div class="input-group">
+                                <span class="input-group-text bg-light border-0"><i class="bi bi-key"></i></span>
+                                <input type="password" name="password"
+                                    class="form-control bg-light border-0 py-3 shadow-none" placeholder="Password"
+                                    required>
+                            </div>
+                        </div>
+                        <button type="submit" class="btn btn-dark w-100 py-3 fw-bold rounded-3 shadow-sm">
+                            <i class="bi bi-box-arrow-in-right me-2"></i> دخول آمن
+                        </button>
+                    </form>
+
+                    <div class="mt-4 text-center">
+                        <button class="btn btn-link text-muted small p-0 text-decoration-none"
+                            onclick="showResetModal()">
+                            <i class="bi bi-question-circle me-1"></i> نسيت كلمة المرور؟
+                        </button>
+                    </div>
+
+                    <div class="mt-4 text-center">
+                        <p class="text-muted x-small mb-0">
+                            <i class="bi bi-info-circle me-1"></i> يتم مراقبة كافة محاولات الدخول وتسجيل الـ IP الخاص
+                            بك.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="text-center mt-4">
+                <a href="{{ url_for('main.index') }}" class="text-decoration-none text-muted small">
+                    <i class="bi bi-arrow-right me-1"></i> العودة للرئيسية
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Password Reset Modal -->
+<div class="modal fade" id="resetModal" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content border-0 shadow-lg rounded-4">
+            <div class="modal-header bg-dark text-white p-3">
+                <h6 class="modal-title fw-bold"><i class="bi bi-shield-lock-fill me-2"></i> استعادة كلمة المرور</h6>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body p-4">
+                <div id="resetStep1">
+                    <p class="small text-muted mb-4">أدخل رقم الهاتف المسجل لاستقبال رمز التأكيد:</p>
+                    <input type="text" id="resetPhone" class="form-control py-2 mb-3" placeholder="07xxxxxxxxx">
+                    <button class="btn btn-dark w-100" onclick="requestReset()">إرسال الرمز</button>
+                </div>
+                <div id="resetStep2" class="d-none">
+                    <div class="alert alert-info py-2 small mb-4" id="resetMsg"></div>
+                    <input type="text" id="resetOTP" class="form-control py-2 mb-3" placeholder="رمز التأكيد (6 أرقام)">
+                    <input type="password" id="resetNewPass" class="form-control py-2 mb-3"
+                        placeholder="كلمة المرور الجديدة">
+                    <button class="btn btn-primary w-100" onclick="verifyReset()">تحديث كلمة المرور</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    const resetModal = new bootstrap.Modal(document.getElementById('resetModal'));
+
+    function showResetModal() { resetModal.show(); }
+
+    async function requestReset() {
+        const phone = document.getElementById('resetPhone').value;
+        const response = await fetch('/api/reset-password/request', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ phone })
+        });
+        const data = await response.json();
+        if (data.status === 'success') {
+            document.getElementById('resetStep1').classList.add('d-none');
+            document.getElementById('resetStep2').classList.remove('d-none');
+            document.getElementById('resetMsg').innerText = data.message;
+        } else {
+            alert(data.message);
+        }
+    }
+
+    async function verifyReset() {
+        const otp = document.getElementById('resetOTP').value;
+        const new_password = document.getElementById('resetNewPass').value;
+        const response = await fetch('/api/reset-password/verify', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ otp, new_password })
+        });
+        const data = await response.json();
+        if (data.status === 'success') {
+            alert(data.message);
+            location.reload();
+        } else {
+            alert(data.message);
+        }
+    }
+</script>
+
+<style>
+    body {
+        background-color: #0f172a;
+        color: white;
+    }
+
+    .card {
+        background-color: #1e293b;
+        border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .form-control {
+        background-color: #0f172a;
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        color: white;
+    }
+
+    .form-control:focus {
+        background-color: #0f172a;
+        color: white;
+        border-color: #3b82f6;
+    }
+
+    .input-group-text {
+        background-color: #334155;
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        color: #94a3b8;
+    }
+</style>
+{% endblock %}

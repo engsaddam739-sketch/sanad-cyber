@@ -1,0 +1,117 @@
+{% extends "base.html" %}
+
+{% block title %}أكاديمية سند{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="text-center mb-5">
+        <h1 class="fw-bold text-primary">أكاديمية سند</h1>
+        <p class="lead">تعلم كيف تحمي نفسك وأسرتك من المخاطر الرقمية</p>
+    </div>
+
+    <!-- Micro-learning Section -->
+    <div class="row mb-5">
+        <h3 class="mb-4">💡 دروس سريعة</h3>
+        <div class="col-md-4 mb-3">
+            <div class="card h-100 shadow-sm border-0 border-top border-primary border-4">
+                <div class="card-body">
+                    <h5 class="card-title fw-bold">كيف تكتشف رسائل التصيد؟</h5>
+                    <p class="card-text">ابحث دائماً عن الأخطاء الإملائية وعناوين البريد الغريبة التي لا تنتهي بالنطاق
+                        الرسمي.</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4 mb-3">
+            <div class="card h-100 shadow-sm border-0 border-top border-success border-4">
+                <div class="card-body">
+                    <h5 class="card-title fw-bold">أهمية المصادقة الثنائية (2FA)</h5>
+                    <p class="card-text">تضيف طبقة حماية إضافية (كود على هاتفك) تمنع المخترق من الدخول حتى لو عرف كلمة
+                        سرك.</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4 mb-3">
+            <div class="card h-100 shadow-sm border-0 border-top border-warning border-4">
+                <div class="card-body">
+                    <h5 class="card-title fw-bold">تحديث الأنظمة</h5>
+                    <p class="card-text">تحديث المتصفح ونظام التشغيل يغلق الثغرات التي يستغلها المخترقون للوصول إلى
+                        بياناتك.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Security Quiz Section -->
+    <div class="card border-0 shadow-sm mb-5">
+        <div class="card-body p-4">
+            <h3 class="mb-4">🏆 اختبار الوعي الأمني</h3>
+            <div id="quizContainer">
+                <p class="fw-bold">لماذا تعتبر كلمات المرور القصيرة خطيرة؟</p>
+                <div class="form-check mb-2">
+                    <input class="form-check-input" type="radio" name="q1" id="a1" value="wrong">
+                    <label class="form-check-label" for="a1">لأنها صعبة الحفظ</label>
+                </div>
+                <div class="form-check mb-2">
+                    <input class="form-check-input" type="radio" name="q1" id="a2" value="correct">
+                    <label class="form-check-label" for="a2">لأنها سهلة التخمين عبر هجمات Brute Force</label>
+                </div>
+                <button class="btn btn-primary mt-3" onclick="checkQuiz()">تحقق من الإجابة</button>
+            </div>
+            <div id="badgeDisplay" class="d-none mt-4 text-center">
+                <div class="display-1">medal</div>
+                <h4 class="text-success fw-bold">مبروك! حصلت على شارة "المواطن الرقمي الواعي"</h4>
+            </div>
+        </div>
+    </div>
+
+    <!-- Simulation Section -->
+    <div class="bg-dark text-white p-5 rounded-3 text-center shadow">
+        <h2 class="mb-3">🎮 مختبر محاكاة الهجمات</h2>
+        <p class="mb-4 text-light opacity-75">بيئة تفاعلية لتدريبك على اكتشاف الخداع الرقمي قبل وقوعه.</p>
+        <button class="btn btn-warning btn-lg rounded-pill px-5 fw-bold" onclick="startSimulation()">ابدأ المحاكاة
+            الآن</button>
+        <div id="simulationCanvas" class="mt-4 d-none">
+            <div class="alert alert-light text-dark text-start mx-auto shadow-lg"
+                style="max-width: 550px; border-right: 5px solid #ffc107;">
+                <div class="border-bottom pb-2 mb-2 d-flex justify-content-between">
+                    <span class="small text-muted">من: <strong>Apple Support
+                            <support@secure-apple-itunes.net></strong></span>
+                    <span class="small text-muted">اليوم 10:30 AM</span>
+                </div>
+                <p>عزيزي المستخدم،</p>
+                <p>تم اكتشاف عملية دخول مشبوهة لحسابك من موقع مجهول. لتأمين حسابك، يرجى الضغط على الرابط أدناه فوراً:
+                </p>
+                <p class="text-primary text-center my-3"><span class="text-decoration-underline"
+                        style="cursor: pointer;">https://verify-cloud-apple.com/login</span></p>
+                <div class="d-grid gap-2 d-md-flex justify-content-center mt-4">
+                    <button class="btn btn-danger btn-sm px-4" onclick="simResult(true)">⚠️ إبلاغ عن تصيد</button>
+                    <button class="btn btn-outline-dark btn-sm px-4" onclick="simResult(false)">🔗 تفقد الحساب</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    function startSimulation() {
+        document.getElementById('simulationCanvas').classList.remove('d-none');
+    }
+    function simResult(isSafe) {
+        if (isSafe) {
+            alert("✅ إجابة رائعة! لاحظت أن نطاق البريد غير رسمي (secure-apple-itunes.net) والرابط غير مشفر ويبدأ بـ HTTP.");
+        } else {
+            alert("❌ خطأ! هذا الرابط سيقودك لصفحة مزيفة لسرقة كلمة سرك. دائماً تأكد من نطاق الموقع الرسمي.");
+        }
+    }
+    function checkQuiz() {
+        const selected = document.querySelector('input[name="q1"]:checked');
+        if (!selected) return alert("يرجى اختيار إجابة");
+        if (selected.value === 'correct') {
+            document.getElementById('quizContainer').classList.add('d-none');
+            document.getElementById('badgeDisplay').classList.remove('d-none');
+        } else {
+            alert("حاول مرة أخرى! تذكر أن الحواسيب سريعة جداً في تخمين الكلمات القصيرة.");
+        }
+    }
+</script>
+{% endblock %}

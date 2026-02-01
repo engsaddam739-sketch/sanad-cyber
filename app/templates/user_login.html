@@ -1,0 +1,65 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="row justify-content-center mt-5">
+    <div class="col-md-5">
+        <div class="card shadow-lg border-0 bg-dark text-white rounded-4 overflow-hidden forensic-card">
+            <div class="card-header bg-gradient-dark p-4 text-center border-0">
+                <i class="bi bi-shield-lock forensic-glow" style="font-size: 3rem; color: #ffc107;"></i>
+                <h2 class="mt-3 fw-bold">تسجيل الدخول - نظام سند</h2>
+                <p class="mb-0 x-small text-warning">Secure Access Protocol Enabled</p>
+            </div>
+            <div class="card-body p-4">
+                {% if error %}
+                <div class="alert alert-danger bg-danger text-white border-0">{{ error }}</div>
+                {% endif %}
+
+                <form action="{{ url_for('main.user_login') }}" method="POST">
+                    <div class="mb-3">
+                        <label class="form-label x-small text-warning fw-bold">البريد الإلكتروني المعتمد</label>
+                        <input type="email" name="email"
+                            class="form-control bg-transparent text-white border-secondary rounded-pill forensic-input"
+                            required>
+                    </div>
+                    <div class="mb-4">
+                        <label class="form-label x-small text-warning fw-bold">كلمة المرور</label>
+                        <input type="password" name="password"
+                            class="form-control bg-transparent text-white border-secondary rounded-pill forensic-input"
+                            required>
+                    </div>
+                    <button type="submit"
+                        class="btn btn-warning w-100 rounded-pill py-2 fw-bold shadow-sm sovereign-btn-yellow">تأكيد
+                        الهوية والدخول</button>
+                </form>
+            </div>
+            <div class="card-footer bg-transparent border-top border-secondary p-3 text-center">
+                <p class="mb-0 x-small">ليس لديك حساب؟ <a href="{{ url_for('main.signup') }}"
+                        class="text-warning fw-bold">أنشئ هويتك السيادية الآن</a></p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .forensic-card {
+        border: 1px solid rgba(255, 193, 7, 0.2) !important;
+        box-shadow: 0 0 40px rgba(0, 0, 0, 0.5) !important;
+    }
+
+    .bg-gradient-dark {
+        background: linear-gradient(135deg, #0f0c29 0%, #302b63 100%);
+    }
+
+    .forensic-input:focus {
+        border-color: #ffc107 !important;
+        box-shadow: 0 0 10px rgba(255, 193, 7, 0.3) !important;
+        outline: none;
+    }
+
+    .sovereign-btn-yellow:hover {
+        background-color: #e0ac06;
+        transform: translateY(-2px);
+        transition: 0.3s;
+    }
+</style>
+{% endblock %}

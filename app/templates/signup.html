@@ -1,0 +1,63 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="row justify-content-center mt-5">
+    <div class="col-md-5">
+        <div class="card shadow-lg border-0 bg-dark text-white rounded-4 overflow-hidden forensic-card">
+            <div class="card-header bg-gradient-primary p-4 text-center border-0">
+                <i class="bi bi-person-plus forensic-glow pulse" style="font-size: 3rem; color: #0dcaf0;"></i>
+                <h2 class="mt-3 fw-bold">إنشاء هوية رقمية سيادية</h2>
+                <p class="mb-0 x-small text-info">Sovereign Identity Registration System</p>
+            </div>
+            <div class="card-body p-4">
+                {% if error %}
+                <div class="alert alert-danger bg-danger text-white border-0">{{ error }}</div>
+                {% endif %}
+                
+                <form action="{{ url_for('main.signup') }}" method="POST">
+                    <div class="mb-3">
+                        <label class="form-label x-small text-info fw-bold">الاسم الكامل (الهوية الرسمية)</label>
+                        <input type="text" name="full_name" class="form-control bg-transparent text-white border-secondary rounded-pill forensic-input" required>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label x-small text-info fw-bold">البريد الإلكتروني للتحقق</label>
+                        <input type="email" name="email" class="form-control bg-transparent text-white border-secondary rounded-pill forensic-input" required>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label x-small text-info fw-bold">رقم الهاتف (للتواصل الجنائي)</label>
+                        <input type="text" name="phone" class="form-control bg-transparent text-white border-secondary rounded-pill forensic-input">
+                    </div>
+                    <div class="mb-4">
+                        <label class="form-label x-small text-info fw-bold">كلمة المرور المشفرة</label>
+                        <input type="password" name="password" class="form-control bg-transparent text-white border-secondary rounded-pill forensic-input" required>
+                    </div>
+                    <button type="submit" class="btn btn-info w-100 rounded-pill py-2 fw-bold shadow-sm sovereign-btn">إتمام عملية التسجيل</button>
+                </form>
+            </div>
+            <div class="card-footer bg-transparent border-top border-secondary p-3 text-center">
+                <p class="mb-0 x-small">لديك حساب بالفعل؟ <a href="{{ url_for('main.user_login') }}" class="text-info fw-bold">سجل دخولك هنا</a></p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .forensic-card {
+        border: 1px solid rgba(13, 202, 240, 0.2) !important;
+        box-shadow: 0 0 40px rgba(0, 0, 0, 0.5) !important;
+    }
+    .bg-gradient-primary {
+        background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+    }
+    .forensic-input:focus {
+        border-color: #0dcaf0 !important;
+        box-shadow: 0 0 10px rgba(13, 202, 240, 0.3) !important;
+        outline: none;
+    }
+    .sovereign-btn:hover {
+        background-color: #0baccc;
+        transform: translateY(-2px);
+        transition: 0.3s;
+    }
+</style>
+{% endblock %}
